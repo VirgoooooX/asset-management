@@ -70,6 +70,37 @@ export const createAppTheme = (settings: Pick<SettingsState, 'themeMode' | 'dens
     components: {
     MuiCssBaseline: {
       styleOverrides: {
+        '@supports not selector(::-webkit-scrollbar)': {
+          '*': {
+            scrollbarWidth: 'thin',
+            scrollbarColor: `${alpha(textPrimary, isDark ? 0.28 : 0.22)} transparent`,
+          },
+        },
+        '*::-webkit-scrollbar': {
+          width: 6,
+          height: 6,
+        },
+        '*::-webkit-scrollbar-button': {
+          display: 'none',
+          width: 0,
+          height: 0,
+        },
+        '*::-webkit-scrollbar-track': {
+          backgroundColor: 'transparent',
+        },
+        '*::-webkit-scrollbar-corner': {
+          backgroundColor: 'transparent',
+        },
+        '*::-webkit-scrollbar-thumb': {
+          borderRadius: 999,
+          backgroundColor: alpha(textPrimary, isDark ? 0.28 : 0.22),
+        },
+        '*::-webkit-scrollbar-thumb:hover': {
+          backgroundColor: alpha(textPrimary, isDark ? 0.44 : 0.36),
+        },
+        '*::-webkit-scrollbar-thumb:active': {
+          backgroundColor: alpha(textPrimary, isDark ? 0.56 : 0.46),
+        },
         body: {
           backgroundColor: backgroundDefault,
           backgroundImage: isDark

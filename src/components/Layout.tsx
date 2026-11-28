@@ -1,5 +1,5 @@
 // src/components/Layout.tsx
-import React, { ReactNode, useEffect, useMemo } from 'react';
+import React, { ReactNode, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   CssBaseline,
@@ -15,6 +15,7 @@ import { buildNavItems, buildNavSections } from '../nav/navConfig'
 import { useI18n } from '../i18n'
 import { buildInfo } from '../buildInfo'
 import SideNav from './SideNav'
+import OverlayScrollRail from './OverlayScrollRail'
 
 interface LayoutProps {
   children: ReactNode;
@@ -23,6 +24,7 @@ interface LayoutProps {
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch()
+  const scrollRef = useRef<HTMLDivElement>(null)
   const { isAuthenticated, user } = useAppSelector((state) => state.auth)
   const { tr } = useI18n()
 
@@ -77,15 +79,28 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           }}
         >
           <Box
-            className="app-scroll"
             sx={{
+              position: 'relative',
               display: 'flex',
               flexDirection: 'column',
               flexGrow: 1,
               minHeight: 0,
+              overflow: 'hidden',
             }}
           >
-            {children}
+            <Box
+              ref={scrollRef}
+              className="app-scroll"
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                flexGrow: 1,
+                minHeight: 0,
+              }}
+            >
+              {children}
+            </Box>
+            <OverlayScrollRail viewportRef={scrollRef} />
           </Box>
 
           <Box
