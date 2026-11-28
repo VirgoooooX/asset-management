@@ -8,10 +8,25 @@ export type BuildInfo = {
 }
 
 export const buildInfo: BuildInfo = {
-  version: '2.1.6',
-  commit: '046b91f',
-  builtAt: '2026-11-21T10:43:02.518Z',
+  version: '2.1.7',
+  commit: '173c058',
+  builtAt: '2026-11-28T08:55:19.906Z',
   changelog: [
+    {
+      "hash": "173c058",
+      "date": "2026-11-28",
+      "message": "fix: replace main native scrollbar with overlay rail and polish global scrollbars"
+    },
+    {
+      "hash": "8529c08",
+      "date": "2026-11-22",
+      "message": "docs: update README for v2.1 features, architecture, and deployment"
+    },
+    {
+      "hash": "a23d5ee",
+      "date": "2026-11-21",
+      "message": "chore: release 2.1.6"
+    },
     {
       "hash": "046b91f",
       "date": "2026-11-21",
@@ -146,21 +161,6 @@ export const buildInfo: BuildInfo = {
       "hash": "409aa49",
       "date": "2026-03-20",
       "message": "feat: Add new ScrollingTimeline component with its styles."
-    },
-    {
-      "hash": "058c316",
-      "date": "2026-02-12",
-      "message": "feat: Introduce a new backend service with dedicated package and TypeScript configurations."
-    },
-    {
-      "hash": "25cf090",
-      "date": "2026-02-12",
-      "message": "chore: 更新版本号至0.1.10"
-    },
-    {
-      "hash": "1c7a46b",
-      "date": "2026-02-12",
-      "message": "feat: 实现报表、通知与审计功能并升级至版本0.1.9"
     }
   ],
 }
